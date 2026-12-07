@@ -159,11 +159,17 @@ a{color:inherit}
 .card .meta{font:600 12px/1.5 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .card[hidden]{display:none}
 /* typographic cover, used when a publication has no cover image */
-.tcover{position:absolute;inset:0;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;gap:14px}
+.tcover{position:relative;aspect-ratio:1632/2112;width:100%;overflow:hidden;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;gap:14px}
 .tcover b{font:800 22px/1.1 var(--f-display);letter-spacing:-.02em;max-width:80%}
 .tcover::after{content:"";position:absolute;right:-36px;bottom:-56px;width:150px;height:150px;border-radius:50%;background:var(--cc,var(--signal));opacity:.95}
 .tcover::before{content:"";position:absolute;right:56px;bottom:-84px;width:130px;height:130px;border-radius:50%;background:var(--t1);mix-blend-mode:screen;z-index:1}
 .tcover>*{position:relative;z-index:2}
+.card .thumb .tcover{position:absolute;inset:0;aspect-ratio:auto}
+.feature .tcover,.art-head .tcover{padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);outline:1px solid var(--ink-3)}
+.feature .tcover b,.art-head .tcover b{font-size:clamp(26px,2.6vw,36px)}
+.feature .tcover::after,.art-head .tcover::after{width:62%;height:auto;aspect-ratio:1;right:-14%;bottom:-12%}
+.feature .tcover::before,.art-head .tcover::before{width:54%;height:auto;aspect-ratio:1;right:30%;bottom:-24%}
+.feature>a:first-child{display:block}
 
 /* ---------- insights masthead ---------- */
 .masthead{padding-block:clamp(48px,7vw,96px) clamp(40px,5vw,64px);position:relative;overflow:hidden}
@@ -354,7 +360,7 @@ table.cmp tr.dev td{font-weight:600}
   .hero .wrap,.sec-head,.feature,.art-head .wrap,.site-foot .top{grid-template-columns:minmax(0,1fr)}
   .hero-art{order:-1;max-width:300px;justify-self:start;margin-bottom:-8px}
   .feature .cover{max-width:300px}
-  .art-head .cover{display:none}
+  .art-head .cover,.art-head .tcover{display:none}
   .site-foot nav{justify-self:start;text-align:left}
   .masthead .lens{width:340px;right:-140px;top:-120px;opacity:.55}
 }
